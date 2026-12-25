@@ -183,6 +183,8 @@ const RecyclerViewComponent = (props, ref) => {
                     return;
                 }
                 recyclerViewManager.resetVelocityCompute();
+                // The list can be at another offset since the event of this timer, for example after a `scrollToIndex`
+                scrollOffset = recyclerViewManager.getAbsoluteLastScrollOffset();
             }
             // Update scroll position and trigger re-render if needed
             if (recyclerViewManager.updateScrollOffset(scrollOffset, velocity)) {

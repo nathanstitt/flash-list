@@ -189,6 +189,10 @@ export function useRecyclerViewController(recyclerViewManager, ref, scrollViewRe
             }
             computeFirstVisibleIndexForOffsetCorrection();
         }
+        else {
+            // The item of before can move while nothing holds it. A later enable would then scroll by its whole move
+            firstVisibleItemKey.current = undefined;
+        }
         lastDataLengthRef.current = recyclerViewManager.getDataLength();
         correctedDataRef.current = recyclerViewManager.props.data;
     }, [
